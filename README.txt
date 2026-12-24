@@ -1,33 +1,33 @@
-FUMÉE YAKITORI 酒單網站
-========================
+FUMÉE YAKITORI — WINE & SAKE PAIRING WEBSITE
+================================================
 
-檔案
-- index.html：公開酒單首頁
-- style.css：網站樣式
-- app.js：分類、搜尋與酒款顯示
-- data.json：20 款酒的酒單資料
-- admin.html：簡易管理頁
-- admin.js：管理頁功能
+檔案內容
+- index.html：網站前台
+- styles.css：版面與視覺樣式
+- app.js：前台互動功能
+- data.json：20 款酒品與首頁文字資料（最常需要修改）
+- admin.html：內容管理後台
+- admin.js：後台編輯功能
 
-GitHub Pages 發布
-1. 將以上所有檔案（不是外層資料夾）上傳到 Repository 根目錄。
-2. Commit changes。
-3. Repository > Settings > Pages。
-4. Source 選 Deploy from a branch。
-5. Branch 選 main，資料夾選 /(root)，按 Save。
-6. 等待發布後開啟：
-   https://wukewen1211-del.github.io/fumee-yakitori/
+如何預覽
+1. 將整個資料夾解壓縮。
+2. 建議使用 VS Code 的 Live Server 開啟 index.html，或在資料夾位置執行：
+   python -m http.server 8000
+3. 瀏覽器開啟 http://localhost:8000
+4. 後台網址為 http://localhost:8000/admin.html
 
-修改酒單
-1. 在公開網站點「酒單管理」或直接開 admin.html。
-2. 修改資料後按「下載更新後的 data.json」。
-3. 回 GitHub Repository，Upload files，上傳新 data.json 並覆蓋舊檔。
-4. Commit changes，等 Pages 更新。
+如何修改酒款
+1. 開啟 admin.html。
+2. 點選左側酒款，修改名稱、產區、酒款介紹、餐酒搭配、進貨價、售價等。
+3. 按「儲存此酒款」。目前修改會暫存在同一個瀏覽器的 localStorage。
+4. 完成後按「下載更新檔」，取得新的 data.json。
+5. 將下載的 data.json 覆蓋網站資料夾中的舊 data.json。
+6. 重新整理網站前台即可看到更新。
 
-重要限制
-- 這是靜態網站，管理頁修改不會直接寫入 GitHub。
-- 管理頁的修改先存在目前瀏覽器；下載 data.json 後仍需手動上傳並 Commit。
-- 價格欄位為課堂規劃用參考估價，非酒商正式報價；實際採購成本、年份、容量及供貨情況請再向供應商確認。
-- 網站需連網載入 Google Fonts 與 Unsplash 首頁背景圖；若無網路仍可讀取主要文字內容。
+也可以直接用文字編輯器修改 data.json。建議修改前先按「匯出備份 JSON」。
 
-圖片版更新：data.json 已加入 20 款酒的瓶身圖片網址；admin.html 可編輯酒瓶圖片網址。圖片由各酒商／酒莊公開產品頁面提供，外部圖片若日後更換或限制連結，可能需在後台更新網址。
+重要說明
+- 這是可自行部署的靜態網站，不包含雲端資料庫或登入系統。後台是本機瀏覽器編輯器；若要多人共同管理、跨裝置即時儲存，需再串接資料庫與登入服務。
+- 網站圖片目前以設計感酒瓶插畫／色塊呈現，非各款酒的官方商品照。首頁背景圖使用 Unsplash 外部圖片，需連網載入。
+- 20 款酒的批發進貨價為課堂企劃預估值，不是正式酒商報價。請正式提交前詢價並核對年份、容量、酒精濃度及批次。尤其菊水 Funaguchi 容量可能為 200ml，與其他 720/750ml 酒款不可直接以每瓶售價比較。
+- 風之森秋津穗 657 的規格可能依批次變動，請以實際酒標／酒造資料確認。
